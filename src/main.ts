@@ -1,6 +1,7 @@
 import './style.css'
 import { getElement, createElement } from './utils/dom'
 import type { Task } from './models/task'
+import type { Project } from './models/project'
 
 const app = getElement<HTMLDivElement>('#app')
 
@@ -36,4 +37,24 @@ const testTask: Task = {
   projectId: null
 }
 
-console.log(testTask)
+const project: Project = {
+  id: 'project-001',
+  name: 'Learn TypeScript',
+  description: 'Practice TypeScript development',
+  createdAt: new Date().toISOString()
+}
+
+const task: Task = {
+  id: 'task-001',
+  title: 'Learn interfaces',
+  description: 'Understand TypeScript interfaces',
+  status: 'todo',
+  priority: 'high',
+  createdAt: new Date().toISOString(),
+  deadline: null,
+  projectId: project.id
+}
+
+console.log(testTask.title)
+console.log(project.name)
+console.log(task.title)
